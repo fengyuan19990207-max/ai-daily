@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 情报日报 · 2026-12-05</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI 情报日报">
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="/ai-daily/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ai-daily/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0a0b0e; --card:#12141a; --card2:#171a21; --line:rgba(255,255,255,.07);
+  --fg:#eef1f7; --dim:#8d97a8; --dim2:#6b7486;
+  --acc:#6d8fff; --acc2:#3ddc97; --hot:#ff6b8a;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-x:hidden;max-width:100vw;
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum";
+  padding:0 0 calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+a:active{opacity:.65}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* 头部 */
+header{padding:26px 0 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+h1{margin:0;font-size:27px;font-weight:750;letter-spacing:-.7px}
+h1 em{font-style:normal;background:linear-gradient(100deg,#7f9dff,#3ddc97);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:12.5px;margin-top:6px;letter-spacing:.2px}
+.stamp{text-align:right;color:var(--dim2);font-size:11.5px;line-height:1.7;white-space:nowrap}
+.stamp b{color:var(--dim);font-weight:600}
+
+/* 统计 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 16px}
+.stat{background:var(--card);border-radius:var(--r);padding:14px 15px}
+.stat .k{font-size:11px;color:var(--dim2);letter-spacing:.3px}
+.stat .v{font-size:23px;font-weight:750;margin-top:3px;letter-spacing:-.6px}
+.stat .v.sm{font-size:15px;line-height:1.35;padding-top:4px;font-weight:650;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  max-height:2.7em}
+.stat .d{font-size:11px;color:var(--dim2);margin-top:2px}
+
+/* 搜索 */
+#install{background:linear-gradient(90deg,rgba(109,143,255,.16),rgba(61,220,151,.12));
+  border:1px solid rgba(109,143,255,.35);border-radius:12px;padding:10px 13px;
+  font-size:12.5px;color:#c8d4ee;margin:0 0 12px;line-height:1.5}
+#install b{color:#fff}
+input#q{width:100%;background:var(--card);border:1px solid transparent;color:var(--fg);
+  border-radius:14px;padding:12px 15px;font-size:15px;outline:none;margin:0 0 22px;
+  -webkit-appearance:none}
+input#q::placeholder{color:var(--dim2)}
+input#q:focus{border-color:rgba(109,143,255,.55);background:var(--card2)}
+
+/* 吸顶导航 */
+nav.nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  background:rgba(10,11,14,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);
+  padding:9px 18px;margin:0 -18px 18px}
+nav.nav::-webkit-scrollbar{display:none}
+nav.nav a{font-size:13px;padding:5px 12px;border-radius:20px;color:var(--dim);
+  white-space:nowrap;flex:0 0 auto;transition:.15s}
+nav.nav a.on{background:var(--card2);color:var(--fg)}
+
+/* 区块 */
+section{margin:0 0 26px;scroll-margin-top:56px}
+section>h2{font-size:14px;margin:0 0 11px;font-weight:640;color:var(--dim);
+  display:flex;align-items:center;gap:8px;letter-spacing:.2px}
+section>h2 .tag{font-size:10.5px;color:var(--dim2);font-weight:400;
+  border:1px solid var(--line);padding:1px 8px;border-radius:20px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid3>*{min-width:0}
+.card{background:var(--card);border-radius:var(--r);padding:16px 17px;min-width:0}
+.card>h3{margin:0 0 8px;font-size:12px;color:var(--dim2);font-weight:600;
+  display:flex;justify-content:space-between;gap:8px;letter-spacing:.3px}
+
+/* 要闻 */
+ol.top{list-style:none;counter-reset:n;margin:0;padding:0}
+ol.top li{counter-increment:n;display:flex;gap:13px;padding:14px 0;
+  border-bottom:1px solid var(--line)}
+ol.top li:first-child{padding-top:2px}
+ol.top li:last-child{border-bottom:0;padding-bottom:2px}
+ol.top li>div{flex:1 1 auto;min-width:0}
+ol.top li:before{content:counter(n);color:var(--dim2);font-size:11.5px;font-weight:700;
+  min-width:14px;padding-top:4px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.tt{font-size:16.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;letter-spacing:-.1px}
+.meta{margin-top:7px;font-size:11.5px;color:var(--dim2);display:flex;gap:6px;
+  flex-wrap:wrap;align-items:center}
+.orig{font-size:12px;color:var(--dim2);margin-top:4px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:100%;opacity:.75}
+.badge{font-size:10.5px;padding:1.5px 7px;border-radius:7px;background:var(--card2);
+  color:var(--dim);white-space:nowrap}
+.badge.hot{background:rgba(255,107,138,.14);color:#ff9db0}
+.badge.up{background:rgba(61,220,151,.12);color:#6ee7bf}
+.badge.cn{background:rgba(109,143,255,.14);color:#a5b8ff}
+
+/* 表格 → 移动端当列表 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--dim2);font-weight:500;font-size:10.5px;
+  letter-spacing:.5px;padding:0 6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;color:#c8d2e4;white-space:nowrap}
+.rank{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums;width:20px}
+.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;
+  background:linear-gradient(90deg,#6d8fff,#3ddc97)}
+
+/* 列表项 */
+.item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;
+  justify-content:space-between;gap:12px;align-items:flex-start}
+.item:first-child{padding-top:2px}
+.item:last-child{border-bottom:0;padding-bottom:2px}
+.item>div{flex:1 1 auto;min-width:0}
+.item .n{font-size:14.5px;font-weight:550;line-height:1.45;overflow-wrap:anywhere}
+.item .m{font-size:11.5px;color:var(--dim2);margin-top:4px}
+.item .r{font-size:11px;white-space:nowrap;padding-top:2px;display:flex;gap:5px;
+  flex:0 0 auto;font-variant-numeric:tabular-nums}
+.desc{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.5}
+.subhead{margin:14px 0 2px;font-size:11px;color:var(--acc);font-weight:650;letter-spacing:.4px}
+.subhead:first-child{margin-top:0}
+
+/* 热榜 */
+.hotrow{display:flex;gap:9px;align-items:baseline;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.045);font-size:13.5px}
+.hotrow:first-child{padding-top:2px}
+.hotrow:last-child{border-bottom:0}
+.hr{color:var(--dim2);font-weight:700;font-size:11px;min-width:13px;
+  font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ht{flex:1;line-height:1.42;overflow-wrap:anywhere;min-width:0}
+.hv{color:var(--dim2);font-size:10.5px;white-space:nowrap;flex:0 0 auto}
+
+/* 榜单入口 */
+.hub{display:flex;flex-wrap:wrap;gap:7px}
+.hub a{font-size:12.5px;padding:6px 12px;border-radius:11px;background:var(--card2);
+  color:#c0cbe0}
+
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:11px;
+  color:var(--dim2);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.srcstat{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;max-width:560px}
+.srcstat span{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--card2);
+  color:var(--dim2)}
+.srcstat span.bad{color:#ff9db0}
+.srcstat span.ok{color:#8fd9c0}
+code{background:var(--card2);padding:1px 6px;border-radius:5px;font-size:10.5px;color:#c0cbe0}
+
+/* 底部 tab（App 感） */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;
+  background:rgba(10,11,14,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10px;color:var(--dim2)}
+.tabbar a .i{font-size:18px;line-height:1}
+.tabbar a.on{color:var(--acc)}
+
+@media(max-width:820px){
+  .wrap{padding:0 15px}
+  header{padding:20px 0 2px}
+  h1{font-size:23px}
+  .stamp{display:none}
+  .stats{grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+  .stat{padding:12px 13px}
+  .stat .v{font-size:21px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  nav.nav{margin:0 -15px 16px;padding:8px 15px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .tabbar{display:flex}
+  .card{padding:15px 14px;border-radius:16px}
+  .tt{font-size:16px}
+  /* 表格变列表：隐藏表头，每行一条 */
+  .t-aa thead,.t-val thead{display:none}
+  .t-aa tr,.t-val tr{display:flex;align-items:center;gap:9px;padding:11px 0;
+    border-bottom:1px solid rgba(255,255,255,.05)}
+  .t-aa tr:last-child,.t-val tr:last-child{border-bottom:0}
+  .t-aa td,.t-val td{border:0;padding:0}
+  .t-aa td:nth-child(2),.t-val td:nth-child(2){flex:1 1 auto;min-width:0;font-size:14px}
+  .t-aa td:nth-child(4),.t-aa td:nth-child(6),
+  .t-aa th:nth-child(4),.t-aa th:nth-child(6){display:none}
+  .t-val td:nth-child(4){color:var(--dim2);font-size:12px}
+  .t-val td:nth-child(5){color:var(--acc);font-size:12px;font-weight:600}
+  table{min-width:0}
+  .card{overflow:visible}
+}
+@media(max-width:420px){
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>AI <em>情报日报</em></h1>
+    <div class="sub">全网社区榜单 · 最新消息 · 最强工具与方案 · 2026-12-05</div>
+  </div>
+  <div class="stamp">生成于 <b>16:29</b><br>社区榜单 / 官方发布 / 模型评测<br>数据每小时自动更新</div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="k">今日收录</div><div class="v">104</div>
+    <div class="d">条 · 19 个源正常</div></div>
+  <div class="stat"><div class="k">跨源共振</div><div class="v">0</div>
+    <div class="d">多个社区同时推的同一件事</div></div>
+  <div class="stat"><div class="k">当前最强</div><div class="v" style="font-size:18px;padding-top:6px">—</div>
+    <div class="d">智能指数 —</div></div>
+  <div class="stat"><div class="k">近 45 天新模型</div><div class="v">0</div>
+    <div class="d">开权重 0 个</div></div>
+</div>
+<div id="install" style="display:none">
+  📱 想让它在主屏上像个 App？点底部 <b>分享</b> → <b>添加到主屏幕</b>，以后点图标直接进（点本行关闭提示）
+</div>
+<input id="q" placeholder="筛选：模型名 / 公司 / 关键词…">
+<nav class="nav"><a href="#s-news">🔥 要闻</a><a href="#s-kb">📚 知识库</a><a href="#s-model">📊 模型</a><a href="#s-comm">🗣️ 社区</a><a href="#s-hotcn">🇨🇳 热榜</a><a href="#s-open">🚀 开源</a><a href="#s-tool">🧰 工具</a><a href="#s-paper">📄 论文</a></nav>
+
+<section id="s-news"><h2>🔥 今日要闻 <span class="tag">跨源加权 · 近 36 小时</span></h2>
+<div class="card"><ol class="top"><li><div><div class="tt"><a href="https://echo.ls/dots-cwc/" target="_blank" rel="noopener">我的 OpenAI Dot 在我没有提出要求的情况下做出了发现</a><div class="orig">My OpenAI Dot made a discovery without me asking</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 524</span><span class="badge" title="2026-12-05 00:32">7 小时前</span></div></div></li><li><div><div class="tt"><a href="https://an.dywa.ng/ecc.html" target="_blank" rel="noopener">AI 是否重新发现了 NSA 自 2015 年以来就已知的加密攻击？</a><div class="orig">Did AI rediscover a cryptographic attack NSA had known since 2015?</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 875</span><span class="badge" title="2026-12-04 16:00">16 小时前</span></div></div></li><li><div><div class="tt"><a href="https://spectrum.ieee.org/anthropic-ipo-security" target="_blank" rel="noopener">Claude 仍会中招旧的越狱漏洞攻击</a><div class="orig">Claude still falls for old jailbreak exploits</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 348</span><span class="badge" title="2026-12-04 18:03">14 小时前</span></div></div></li><li><div><div class="tt"><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank" rel="noopener">生成式 AI 之后的知识债务</a><div class="orig">Intellectual Debt After Generative AI</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 567</span><span class="badge" title="2026-12-04 07:24">1 天前</span></div></div></li><li><div><div class="tt"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener">OpenAI：光滑四维庞加莱猜想被推翻 [pdf]</a><div class="orig">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 184</span><span class="badge" title="2026-12-05 01:56">6 小时前</span></div></div></li><li><div><div class="tt"><a href="https://drawsolve.com/blog/building-with-ai" target="_blank" rel="noopener">我放弃了大型科技，转而使用 AI 进行构建</a><div class="orig">I quit big tech to build with AI</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 850</span><span class="badge" title="2026-12-04 00:55">1 天前</span></div></div></li><li><div><div class="tt"><a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/" target="_blank" rel="noopener">OpenAI 的矩阵乘法论文解决了计算机科学中一个更难的问题</a><div class="orig">OpenAI&#x27;s matrix multiplication paper solved a harder problem in computer science</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 177</span><span class="badge" title="2026-12-04 22:01">10 小时前</span></div></div></li><li><div><div class="tt"><a href="https://www.timdbg.com/posts/dbgos-actor-model/" target="_blank" rel="noopener">没有线程的操作系统：Actor 模型</a><div class="orig">An OS with no threads: The Actor Model</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 326</span><span class="badge" title="2026-12-04 09:34">22 小时前</span></div></div></li><li><div><div class="tt"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">衡量模型能力以把握前沿发展步伐</a><div class="orig">Measuring model capabilities for pacing the frontier</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 166</span><span class="badge" title="2026-12-04 19:32">12 小时前</span></div></div></li><li><div><div class="tt"><a href="https://andonlabs.com/evals/mmm-bench" target="_blank" rel="noopener">“让我成为 Million-Bench”：一个人工智能在现实世界中建立公司的基准测试</a><div class="orig">Make Me a Million-Bench: a benchmark where AIs build companies in the real world</div></div><div class="meta"><span class="badge">Hacker News</span><span class="badge up">▲ 84</span><span class="badge" title="2026-12-05 01:02">7 小时前</span></div></div></li><li><div><div class="tt"><a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener">据报道，OpenAI 的年化收入徘徊在 500 亿美元左右</a><div class="orig">OpenAI’s annualized revenue reportedly hovers at $50B</div></div><div class="meta"><span class="badge">TechCrunch AI</span><span class="badge" title="2026-12-05 00:14">8 小时前</span></div></div></li><li><div><div class="tt"><a href="https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors" target="_blank" rel="noopener">关于加密 AI 末日的传言层出不穷</a><div class="orig">Rumors of the encryption AI apocalypse keep coming</div></div><div class="meta"><span class="badge">The Verge AI</span><span class="badge" title="2026-12-04 17:09">10 小时前</span></div></div></li></ol></div></section>
+
+<section id="s-kb"><h2>📚 今日知识库 <span class="tag">已过滤 55 条噪音 · 保留 16 条</span></h2>
+<div class="grid2"><div class="card"><h3><span>模型发布</span><span class="tag">3 条</span></h3><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/OpenAI/comments/1xwbtcb/apparently_after_argon_carbon_and_hydrogen_google/" target="_blank" rel="noopener">显然，在氩、碳和氢 Google 之后，即将释放氪、氧和元素周期表中的其余物质。 Tibo 如愿以偿，笑话结束了 LOL</a><div class="orig">Apparently after Argon Carbon and Hydrogen Google is about to release Krypton Oxygen and the rest of the Periodic Table.</div></div><div class="m">r/OpenAI · 20 天前 </div></div><div class="r"><span class="badge up">62</span></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xy4xsx/your_daily_dose_of_qwopium/" target="_blank" rel="noopener">您的每日 Qwopium 剂量：</a><div class="orig">Your daily dose of Qwopium:</div></div><div class="m">r/LocalLLaMA · 18 天前 </div></div><div class="r"><span class="badge up">60</span></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xw8ym5/openai_hasnt_released_a_frontier_model_in_72_days/" target="_blank" rel="noopener">OpenAI 72 天没有发布 Frontier 模型。 OpenAI 保存新模型是为了破坏 Anthropic 的 IPO 吗？</a><div class="orig">OpenAI Hasn&#x27;t Released A Frontier Model In 72 days. Is OpenAI Saving A New Model To Sabotage Anthropic&#x27;s IPO?</div></div><div class="m">r/singularity · 20 天前 </div></div><div class="r"><span class="badge up">59</span></div></div></div><div class="card"><h3><span>能力与评测</span><span class="tag">3 条</span></h3><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/artificial/comments/1xvwdwz/google_used_29_ai_agents_to_build_a_50task/" target="_blank" rel="noopener">Google 使用了 29 个 AI 智能体来构建一个包含 50 个任务的因果推理基准</a><div class="orig">Google used 29 AI agents to build a 50-task benchmark for causal reasoning</div></div><div class="m">r/artificial · 21 天前 </div></div><div class="r"><span class="badge up">86</span></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xyamk6/maxwellmodelmaxwellv1flash_hugging_face/" target="_blank" rel="noopener">麦克斯韦模型/Maxwell-V1-Flash·Hugging Face</a><div class="orig">maxwell-model/Maxwell-V1-Flash · Hugging Face</div></div><div class="m">r/LocalLLaMA · 18 天前 </div></div><div class="r"><span class="badge up">65</span></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://andonlabs.com/evals/mmm-bench" target="_blank" rel="noopener">“让我成为 Million-Bench”：一个人工智能在现实世界中建立公司的基准测试</a><div class="orig">Make Me a Million-Bench: a benchmark where AIs build companies in the real world</div></div><div class="m">Hacker News · 7 小时前 <span class="badge">HN 热门</span></div></div><div class="r"><span class="badge up">59</span></div></div></div><div class="card"><h3><span>工具与方案</span><span class="tag">2 条</span></h3><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xw76xz/debunked_ancient_maya_site_claimed_to_have_been/" target="_blank" rel="noopener">揭穿：声称由 AI 智能体发现的古玛雅遗址实际上已经在 2025 年被人类发现了（提出这一说法的人承认自己错了）</a><div class="orig">Debunked: Ancient Maya Site claimed to have been discovered by AI agents was in fact already discovered by humans in 202</div></div><div class="m">r/singularity · 20 天前 </div></div><div class="r"><span class="badge up">88</span></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xxy7eb/mihoyo_gamer_a_generalist_game_agent/" target="_blank" rel="noopener">miHoYo Gamer：多面手游戏代理</a><div class="orig">miHoYo Gamer: A Generalist Game Agent</div></div><div class="m">r/LocalLLaMA · 18 天前 </div></div><div class="r"><span class="badge up">84</span></div></div></div><div class="card"><h3><span>研究前沿</span><span class="tag">2 条</span></h3><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener">OpenAI：光滑四维庞加莱猜想被推翻 [pdf]</a><div class="orig">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</div></div><div class="m">Hacker News · 6 小时前 <span class="badge">HN 热门</span></div></div><div class="r"><span class="badge up">77</span></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/MachineLearning/comments/1xxsqro/marimba_a_system_one_model_for_speech_r/" target="_blank" rel="noopener">马林巴琴：语音系统一模型。 [R]</a><div class="orig">Marimba: A System One Model for Speech. [R]</div></div><div class="m">r/MachineLearning · 18 天前 </div></div><div class="r"><span class="badge up">70</span></div></div></div><div class="card"><h3><span>算力与硬件</span><span class="tag">1 条</span></h3><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xw7rds/trump_bought_nvidia_stock_as_he_helped_chipmaker/" target="_blank" rel="noopener">特朗普在帮助芯片制造商改变出口规则时购买了 Nvidia 股票</a><div class="orig">Trump bought Nvidia stock as he helped chipmaker with change to export rule</div></div><div class="m">r/singularity · 20 天前 </div></div><div class="r"><span class="badge up">59</span></div></div></div><div class="card"><h3><span>商业与资本</span><span class="tag">1 条</span></h3><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xvyky5/former_openai_and_anthropic_researcher_jacob/" target="_blank" rel="noopener">前 OpenAI 和 Anthropic 研究员 Jacob Coxon 表示 Anthropic 的 IPO 图表显示 AI 训练效率的超指数增益，声称 Mythos 已经可以通过……进行再训练</a><div class="orig">Former OpenAI and Anthropic researcher Jacob Coxon says Anthropic&#x27;s IPO graph shows superexponential gains in AI trainin</div></div><div class="m">r/singularity · 20 天前 </div></div><div class="r"><span class="badge up">76</span></div></div></div></div>
+<div style="margin-top:10px" class="hub"><a href="/ai-daily/kb/">查看历史知识库 →</a>
+<a href="/ai-daily/kb/2026-12-05.html">本日完整版</a></div>
+</section>
+
+<section id="s-model"><h2>📊 模型战力榜 <span class="tag">Artificial Analysis 智能指数</span></h2>
+<div class="grid2"><div class="card"><h3><span>总榜 Top 15</span><span class="tag">越高越强</span></h3><table class="t-aa"><thead><tr><th>#</th><th>模型</th><th>智能</th><th>tok/s</th><th>成本$</th><th>发布</th></tr></thead><tbody></tbody></table></div><div class="card"><h3><span>性价比榜</span><span class="tag">指数 ÷ 每任务成本</span></h3><table class="t-val"><thead><tr><th>#</th><th>模型</th><th>智能</th><th>成本$</th><th>性价比</th></tr></thead><tbody><tr><td colspan="5" style="color:#8b98b0">暂无</td></tr></tbody></table></div></div>
+<div style="margin-top:14px"><div class="card"><h3><span>近 45 天新模型</span><span class="tag">按实力排序</span></h3><table class="t-aa"><thead><tr><th>#</th><th>新模型</th><th>智能</th><th>tok/s</th><th>成本$</th><th>发布</th></tr></thead><tbody><tr><td colspan="6" style="color:#8b98b0">暂无</td></tr></tbody></table></div></div>
+</section>
+
+<section id="s-comm"><h2>🗣️ 社区热榜 <span class="tag">Hacker News · Reddit</span></h2>
+<div class="grid2"><div class="card"><h3><span>Hacker News 今日 AI 热帖</span><span class="tag">按分数</span></h3><div class="item"><div><div class="n"><a href="https://an.dywa.ng/ecc.html" target="_blank" rel="noopener">AI 是否重新发现了 NSA 自 2015 年以来就已知的加密攻击？</a><div class="orig">Did AI rediscover a cryptographic attack NSA had known since 2015?</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50762585" target="_blank" rel="noopener">875 分</a> · 602 条讨论 · 16 小时前</div></div></div><div class="item"><div><div class="n"><a href="https://drawsolve.com/blog/building-with-ai" target="_blank" rel="noopener">我放弃了大型科技，转而使用 AI 进行构建</a><div class="orig">I quit big tech to build with AI</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50754860" target="_blank" rel="noopener">850 分</a> · 466 条讨论 · 1 天前</div></div></div><div class="item"><div><div class="n"><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank" rel="noopener">生成式 AI 之后的知识债务</a><div class="orig">Intellectual Debt After Generative AI</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50757517" target="_blank" rel="noopener">567 分</a> · 384 条讨论 · 1 天前</div></div></div><div class="item"><div><div class="n"><a href="https://echo.ls/dots-cwc/" target="_blank" rel="noopener">我的 OpenAI Dot 在我没有提出要求的情况下做出了发现</a><div class="orig">My OpenAI Dot made a discovery without me asking</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50768834" target="_blank" rel="noopener">524 分</a> · 218 条讨论 · 7 小时前</div></div></div><div class="item"><div><div class="n"><a href="https://spectrum.ieee.org/anthropic-ipo-security" target="_blank" rel="noopener">Claude 仍会中招旧的越狱漏洞攻击</a><div class="orig">Claude still falls for old jailbreak exploits</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50764475" target="_blank" rel="noopener">348 分</a> · 205 条讨论 · 14 小时前</div></div></div><div class="item"><div><div class="n"><a href="https://www.timdbg.com/posts/dbgos-actor-model/" target="_blank" rel="noopener">没有线程的操作系统：Actor 模型</a><div class="orig">An OS with no threads: The Actor Model</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50758542" target="_blank" rel="noopener">326 分</a> · 145 条讨论 · 22 小时前</div></div></div><div class="item"><div><div class="n"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener">OpenAI：光滑四维庞加莱猜想被推翻 [pdf]</a><div class="orig">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50769342" target="_blank" rel="noopener">184 分</a> · 104 条讨论 · 6 小时前</div></div></div><div class="item"><div><div class="n"><a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/" target="_blank" rel="noopener">OpenAI 的矩阵乘法论文解决了计算机科学中一个更难的问题</a><div class="orig">OpenAI&#x27;s matrix multiplication paper solved a harder problem in computer science</div></div><div class="m"><a href="https://news.ycombinator.com/item?id=50767519" target="_blank" rel="noopener">177 分</a> · 25 条讨论 · 10 小时前</div></div></div></div><div class="card"><h3><span>Reddit 各社区今日 Top</span><span class="tag">按投票</span></h3><div class="subhead">r/LocalLLaMA</div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xxlich/the_beginning_of_the_becoming_of_the_beginning/" target="_blank" rel="noopener">开始的开始</a><div class="orig">The beginning of the becoming of the beginning begins</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xxlgpb/introducing_hy4_flash/" target="_blank" rel="noopener">介绍 Hy4 闪光灯</a><div class="orig">Introducing Hy4 flash</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xxqfqr/stop_worrying_about_qwen_4s_aa_index/" target="_blank" rel="noopener">不再担心 Qwen 4 的 AA 指数</a><div class="orig">Stop worrying about Qwen 4&#x27;s AA index</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xxxbt9/open_weight_models_account_for_30_usage_at/" target="_blank" rel="noopener">开放权重模型在企业使用率达到 30%，以节省资金</a><div class="orig">Open weight models account for 30% usage at enterprises to save money</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="subhead">r/MachineLearning</div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/MachineLearning/comments/1xyb8q6/why_are_vits_so_popular_d/" target="_blank" rel="noopener">为什么 ViT 如此受欢迎？ [D]</a><div class="orig">Why are ViTs so popular? [D]</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/MachineLearning/comments/1xxvby6/serious_spaces_d/" target="_blank" rel="noopener">严肃的空间？ [D]</a><div class="orig">Serious spaces? [D]</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/MachineLearning/comments/1xxqa3i/aistats_2027_paper_discussion_d/" target="_blank" rel="noopener">AISTATS2027 年论文讨论[D]</a><div class="orig">AISTATS 2027 paper discussion [D]</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/MachineLearning/comments/1xybvju/we_logged_621k_changes_from_127k_papers_ablations/" target="_blank" rel="noopener">我们记录了 127,000 篇论文删减中的 621,000 个更改：26% 的论文自己的数据没有帮助 [P]</a><div class="orig">We logged 621k changes from 127k papers&#x27; ablations: 26% didn&#x27;t help by the papers&#x27; own numbers [P]</div> <span class="badge">缓存</span></div><div class="m">18 天前</div></div></div><div class="subhead">r/singularity</div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xw0rl8/ai_video_has_come_pretty_far/" target="_blank" rel="noopener">AI 视频已经走了很远</a><div class="orig">AI video has come pretty far</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xvvfp7/jensen_huang_in_the_secret_council_meetings_last/" target="_blank" rel="noopener">黄仁勋在上周的秘密委员会会议上：</a><div class="orig">Jensen Huang in the secret council meetings last week:</div> <span class="badge">缓存</span></div><div class="m">21 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xw76xz/debunked_ancient_maya_site_claimed_to_have_been/" target="_blank" rel="noopener">揭穿：声称由 AI 智能体发现的古玛雅遗址实际上已经在 2025 年被人类发现了（提出这一说法的人承认自己错了）</a><div class="orig">Debunked: Ancient Maya Site claimed to have been discovered by AI agents was in fact already discovered by humans in 202</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/singularity/comments/1xw32s0/we_now_know_google_was_serious_about_gemini_4/" target="_blank" rel="noopener">我们现在知道 google 对 gemini 是认真的 4💀</a><div class="orig">We now know google was serious about gemini 4 💀</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="subhead">r/OpenAI</div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/OpenAI/comments/1xwbtcb/apparently_after_argon_carbon_and_hydrogen_google/" target="_blank" rel="noopener">显然，在氩、碳和氢 Google 之后，即将释放氪、氧和元素周期表中的其余物质。 Tibo 如愿以偿，笑话结束了 LOL</a><div class="orig">Apparently after Argon Carbon and Hydrogen Google is about to release Krypton Oxygen and the rest of the Periodic Table.</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/OpenAI/comments/1xvu5pt/gpt_keeps_quietly_shrinking_your_limits_meanwhile/" target="_blank" rel="noopener">🔥 GPT 不断悄悄缩小你的极限。与此同时，邻居们正在伸展他们的身体。</a><div class="orig">🔥 GPT keeps quietly shrinking your limits. Meanwhile, the neighbors are stretching theirs.</div> <span class="badge">缓存</span></div><div class="m">21 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/OpenAI/comments/1xw2e7a/gpt61_sol_was_the_only_model_out_of_11_to_pass/" target="_blank" rel="noopener">GPT-6.1 Sol 是 11 个模型中唯一通过全部 40 次外交谈判评估的模型</a><div class="orig">GPT-6.1 Sol was the only model out of 11 to pass all 40 runs of a diplomatic negotiation eval</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/OpenAI/comments/1xw0d7r/61_sol_incredibly_stupid_lately/" target="_blank" rel="noopener">6.1 Sol 最近蠢得不可思议？</a><div class="orig">6.1 Sol incredibly stupid lately?</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="subhead">r/artificial</div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/artificial/comments/1xwd18l/one_router_grounded_america_seriously_are_you/" target="_blank" rel="noopener">一台路由器让美国瘫痪？真的吗？您确定不是 Rogue AI 或黑客所为？</a><div class="orig">One Router Grounded America? Seriously? Are you sure it wasn’t Rogue AI or a Hack?</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/artificial/comments/1xwj3v0/anthropic_rebuilds_claude_code_projects_around_a/" target="_blank" rel="noopener">Anthropic 重建 Claude Code 围绕协调器和并行工作线程的项目 - 每个线程都是其自己分支上的完整云会话</a><div class="orig">Anthropic rebuilds Claude Code Projects around a coordinator and parallel worker threads - each thread is a full cloud s</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/artificial/comments/1xw6eqj/could_ai_handle_public_transit_information_calls/" target="_blank" rel="noopener">AI 能否处理公共交通信息咨询电话？</a><div class="orig">Could AI handle public transit information calls?</div> <span class="badge">缓存</span></div><div class="m">20 天前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.reddit.com/r/artificial/comments/1xvwdwz/google_used_29_ai_agents_to_build_a_50task/" target="_blank" rel="noopener">Google 使用了 29 个 AI 智能体来构建一个包含 50 个任务的因果推理基准</a><div class="orig">Google used 29 AI agents to build a 50-task benchmark for causal reasoning</div> <span class="badge">缓存</span></div><div class="m">21 天前</div></div></div></div></div></section>
+
+<section id="s-hotcn"><h2>🇨🇳 全网热榜 <span class="tag">百度 · 头条 · B站 · V2EX · 掘金</span></h2>
+<div class="grid3"><div class="card"><h3><span>百度热搜</span><span class="tag">Top 8</span></h3><div class="hotrow"><span class="hr">1</span><a class="ht" href="https://m.baidu.com/s?word=%E2%80%9C%E4%BA%BA%E6%B0%91%E7%9A%84%E8%8B%B9%E6%9E%9C%E2%80%9D%E6%98%A0%E7%85%A7%E4%B8%BA%E6%B0%91%E5%88%9D%E5%BF%83&amp;sa=fyb_news" target="_blank" rel="noopener">“人民的苹果”映照为民初心</a></div><div class="hotrow"><span class="hr">2</span><a class="ht" href="https://m.baidu.com/s?word=%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AE%89%E5%A7%94%E4%BC%9A%E5%AF%B9%E7%A6%8F%E5%BB%BA%E9%9A%A7%E9%81%93%E7%81%AB%E7%81%BE%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E&amp;sa=fyb_news" target="_blank" rel="noopener">国务院安委会对福建隧道火灾挂牌督办</a></div><div class="hotrow"><span class="hr">3</span><a class="ht" href="https://m.baidu.com/s?word=%E8%85%BE%E8%AE%AF%E5%90%91%E5%91%98%E5%B7%A5%E8%87%B4%E6%AD%89&amp;sa=fyb_news" target="_blank" rel="noopener">腾讯向员工致歉</a></div><div class="hotrow"><span class="hr">4</span><a class="ht" href="https://m.baidu.com/s?word=%E8%80%81%E4%BA%A7%E4%B8%9A%E9%97%AF%E5%87%BA%E2%80%9C%E6%96%B0%E8%B5%9B%E9%81%93%E2%80%9D&amp;sa=fyb_news" target="_blank" rel="noopener">老产业闯出“新赛道”</a></div><div class="hotrow"><span class="hr">5</span><a class="ht" href="https://m.baidu.com/s?word=%E9%99%88%E6%B7%91%E6%A1%A6%E9%80%80%E5%9C%8828%E5%B9%B4%E9%A6%96%E9%9C%B2%E9%9D%A2&amp;sa=fyb_news" target="_blank" rel="noopener">陈淑桦退圈28年首露面</a></div><div class="hotrow"><span class="hr">6</span><a class="ht" href="https://m.baidu.com/s?word=%E7%9B%91%E6%8E%A7%E6%8B%8D%E4%B8%8B%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E8%A2%AB%E5%9B%B4%E6%AE%B4%E5%85%A8%E8%BF%87%E7%A8%8B&amp;sa=fyb_news" target="_blank" rel="noopener">监控拍下华人厨师被围殴全过程</a></div><div class="hotrow"><span class="hr">7</span><a class="ht" href="https://m.baidu.com/s?word=%E5%A5%B3%E5%AD%A9%E6%81%8B%E7%88%B1%E4%B8%89%E5%B9%B4%E5%88%86%E6%89%8B%E8%A2%AB%E2%80%9C%E4%BB%85%E9%80%80%E6%AC%BE%E2%80%9D&amp;sa=fyb_news" target="_blank" rel="noopener">女孩恋爱三年分手被“仅退款”</a></div><div class="hotrow"><span class="hr">8</span><a class="ht" href="https://m.baidu.com/s?word=%E2%80%9C%E5%8D%97%E5%A4%A9%E9%97%A8%E8%AE%A1%E5%88%92%E2%80%9D%E9%87%91%E4%B9%8C%E6%88%98%E6%9C%BA%E6%A8%A1%E5%9E%8B%E4%BA%AE%E7%9B%B8&amp;sa=fyb_news" target="_blank" rel="noopener">“南天门计划”金乌战机模型亮相</a></div></div><div class="card"><h3><span>头条热榜</span><span class="tag">Top 8</span></h3><div class="hotrow"><span class="hr">1</span><a class="ht" href="https://www.toutiao.com/trending/7715698554051759652/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715698554051759652%22%2C%22hot_board_impr_id%22%3A%2220261205162959B7BFA1A751C57800E99A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AE%89%E5%A7%94%E4%BC%9A%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E26%E6%AD%BB%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7715698554051759652" target="_blank" rel="noopener">国务院安委会挂牌督办26死隧道事故</a><span class="hv">36,083,483</span></div><div class="hotrow"><span class="hr">2</span><a class="ht" href="https://www.toutiao.com/trending/7715115094266363923/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715115094266363923%22%2C%22hot_board_impr_id%22%3A%2220261205162959B7BFA1A751C57800E99A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22C%E7%BD%97988%E7%90%83%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7715115094266363923" target="_blank" rel="noopener">C罗988球</a><span class="hv">32,649,686</span></div><div class="hotrow"><span class="hr">3</span><a class="ht" href="https://www.toutiao.com/article/7715615372140904979" target="_blank" rel="noopener">我国机械工业加速向“新”</a><span class="hv">29,542,657</span></div><div class="hotrow"><span class="hr">4</span><a class="ht" href="https://www.toutiao.com/trending/7714896075358126099/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227714896075358126099%22%2C%22hot_board_impr_id%22%3A%2220261205162959B7BFA1A751C57800E99A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8D%8E%E4%BA%BA%E5%8E%A8%E5%B8%88%E5%9C%A8%E7%BA%BD%E7%BA%A6%E5%9C%B0%E9%93%81%E8%A2%AB%E6%AE%B4%E6%89%93%E8%BA%AB%E4%BA%A1%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7714896075358126099" target="_blank" rel="noopener">华人厨师在纽约地铁被殴打身亡</a><span class="hv">26,731,302</span></div><div class="hotrow"><span class="hr">5</span><a class="ht" href="https://www.toutiao.com/trending/7715638437763695114/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715638437763695114%22%2C%22hot_board_impr_id%22%3A%2220261205162959B7BFA1A751C57800E99A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8F%B0%E5%89%8D%E8%88%B0%E9%95%BF%E5%8F%82%E8%A7%82%E8%A7%A3%E6%94%BE%E5%86%9B%E6%88%98%E8%88%B0%EF%BC%9A%E4%B8%8E%E6%9C%89%E8%8D%A3%E7%84%89%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7715638437763695114" target="_blank" rel="noopener">台前舰长参观解放军战舰：与有荣焉</a><span class="hv">24,187,482</span></div><div class="hotrow"><span class="hr">6</span><a class="ht" href="https://www.toutiao.com/trending/7714694294808395839/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227714694294808395839%22%2C%22hot_board_impr_id%22%3A%2220261205162959B7BFA1A751C57800E99A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%BC%A0%E9%9B%AA%E6%9C%BA%E8%BD%A6%E6%96%B0%E5%B7%A5%E5%8E%82%E6%AD%A3%E5%BC%8F%E5%8A%A8%E5%B7%A5%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7714694294808395839" target="_blank" rel="noopener">张雪机车新工厂正式动工</a><span class="hv">21,885,739</span></div><div class="hotrow"><span class="hr">7</span><a class="ht" href="https://www.toutiao.com/trending/7715699802167578163/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715699802167578163%22%2C%22hot_board_impr_id%22%3A%2220261205162959B7BFA1A751C57800E99A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%8B%E5%91%A8A%E8%82%A1%E8%BF%8E%E5%A4%A7%E8%80%83%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7715699802167578163" target="_blank" rel="noopener">下周A股迎大考</a><span class="hv">19,803,035</span></div><div class="hotrow"><span class="hr">8</span><a class="ht" href="https://www.toutiao.com/trending/7715626283207655450/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715626283207655450%22%2C%22hot_board_impr_id%22%3A%2220261205162959B7BFA1A751C57800E99A%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%A2%AB%E5%9B%B0%E5%A4%A7%E5%B7%B4%E4%B9%98%E5%AE%A2%EF%BC%9A%E6%9B%BE%E8%A6%81%E6%B1%82%E4%B8%8B%E8%BD%A6%E8%A2%AB%E6%8B%92%E7%BB%9D%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7715626283207655450" target="_blank" rel="noopener">被困大巴乘客：曾要求下车被拒绝</a><span class="hv">17,918,527</span></div></div><div class="card"><h3><span>B站热门</span><span class="tag">Top 8</span></h3><div class="hotrow"><span class="hr">1</span><a class="ht" href="https://www.bilibili.com/video/BV1Mr1ezGEva" target="_blank" rel="noopener">《我乘着风飞过来》素不相识的网友一人一句</a><span class="hv">3,219,974</span></div><div class="hotrow"><span class="hr">2</span><a class="ht" href="https://www.bilibili.com/video/BV1Y11kzrEMd" target="_blank" rel="noopener">《不完全燃烧》首曝PV | 原爆点</a><span class="hv">6,402,640</span></div><div class="hotrow"><span class="hr">3</span><a class="ht" href="https://www.bilibili.com/video/BV1eTkxzQEo7" target="_blank" rel="noopener">《原神》7.3版本PV：「她所眷爱的世界」</a><span class="hv">2,981,902</span></div><div class="hotrow"><span class="hr">4</span><a class="ht" href="https://www.bilibili.com/video/BV1FR1azREJk" target="_blank" rel="noopener">摆摊卖烤冷面教程，演示一下我是怎么做的。</a><span class="hv">3,455,389</span></div><div class="hotrow"><span class="hr">5</span><a class="ht" href="https://www.bilibili.com/video/BV1czkzzMEip" target="_blank" rel="noopener">买瓜剧组的日常</a><span class="hv">1,959,565</span></div><div class="hotrow"><span class="hr">6</span><a class="ht" href="https://www.bilibili.com/video/BV1FR1azREux" target="_blank" rel="noopener">《命运扳机》12月11日「双生测试」PV丨梦核撤离×战术竞技，双模式实机公开！</a><span class="hv">6,318,825</span></div><div class="hotrow"><span class="hr">7</span><a class="ht" href="https://www.bilibili.com/video/BV1uQ1kzqESx" target="_blank" rel="noopener">多 动 症 王 子</a><span class="hv">3,912,203</span></div><div class="hotrow"><span class="hr">8</span><a class="ht" href="https://www.bilibili.com/video/BV1EJ1ez4E5G" target="_blank" rel="noopener">“绝境之下，放手一搏方有一线生机.”【M3-降调】【龙场悟道の小曲】</a><span class="hv">2,665,227</span></div></div><div class="card"><h3><span>掘金热榜</span><span class="tag">Top 8</span></h3><div class="hotrow"><span class="hr">1</span><a class="ht" href="https://juejin.cn/post/7714541774019067930" target="_blank" rel="noopener">SenseNova U1.6 Python 部署实战：从环境准备到生成第一张图</a><span class="hv">7,636 阅读</span></div><div class="hotrow"><span class="hr">2</span><a class="ht" href="https://juejin.cn/post/7714720425897246756" target="_blank" rel="noopener">别再用 AI 写计算逻辑了：你的页面卡死，连鼠标都点不动</a> <span class="badge hot">AI</span><span class="hv">543 阅读</span></div><div class="hotrow"><span class="hr">3</span><a class="ht" href="https://juejin.cn/post/7714718621200908338" target="_blank" rel="noopener">一人公司用 FastAPI+Vue3 搭工作台，我把 5 个阶段跑通了</a><span class="hv">458 阅读</span></div><div class="hotrow"><span class="hr">4</span><a class="ht" href="https://juejin.cn/post/7714567094885253135" target="_blank" rel="noopener">Laravel Go 高性能全栈框架发布</a><span class="hv">454 阅读</span></div><div class="hotrow"><span class="hr">5</span><a class="ht" href="https://juejin.cn/post/7714593032323645466" target="_blank" rel="noopener">Claude Code 团队是如何做代码审查的</a> <span class="badge hot">AI</span><span class="hv">398 阅读</span></div><div class="hotrow"><span class="hr">6</span><a class="ht" href="https://juejin.cn/post/7715284568966037554" target="_blank" rel="noopener">一线大厂的Git规范</a><span class="hv">273 阅读</span></div><div class="hotrow"><span class="hr">7</span><a class="ht" href="https://juejin.cn/post/7715034013349642280" target="_blank" rel="noopener">2027 制药行业 ERP 系统架构选型笔记：从 GMP 合规追溯到动态 MCP 接入</a> <span class="badge hot">AI</span><span class="hv">404 阅读</span></div><div class="hotrow"><span class="hr">8</span><a class="ht" href="https://juejin.cn/post/7715045210581221416" target="_blank" rel="noopener">当 Harness 标准化后，工程师还剩什么？</a><span class="hv">335 阅读</span></div></div></div></section>
+
+<section id="s-open"><h2>🚀 开源与新品 <span class="tag">GitHub · Hugging Face · Product Hunt</span></h2>
+<div class="grid2"><div class="card"><h3><span>GitHub 今日趋势 · AI</span><span class="tag">按今日新增 star</span></h3><div class="item"><div><div class="n"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></div><div class="desc">Skills for Real Engineers. Straight from my .agents directory.</div><div class="m">Shell ★ 339,857</div></div><div class="r"><span class="badge up">+694</span></div></div><div class="item"><div><div class="n"><a href="https://github.com/TauricResearch/TradingAgents" target="_blank" rel="noopener">TauricResearch/TradingAgents</a></div><div class="desc">TradingAgents: Towards Agentic Finance Research</div><div class="m">TypeScript ★ 125,335</div></div><div class="r"><span class="badge up">+215</span></div></div><div class="item"><div><div class="n"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></div><div class="desc">Chrome DevTools for coding agents</div><div class="m">TypeScript ★ 60,719</div></div><div class="r"><span class="badge up">+158</span></div></div><div class="item"><div><div class="n"><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical</a></div><div class="desc">Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.</div><div class="m">TypeScript ★ 31,522</div></div><div class="r"><span class="badge up">+66</span></div></div><div class="item"><div><div class="n"><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></div><div class="desc">Autonomous Hacking Agent for Red Team</div><div class="m">Python ★ 7,346</div></div><div class="r"><span class="badge up">+28</span></div></div></div><div class="card"><h3><span>Hugging Face 趋势模型</span><span class="tag">trendingScore</span></h3><p style="color:#8b98b0">暂无</p></div></div>
+<div style="margin-top:14px"><div class="card"><h3><span>Product Hunt 新品</span><span class="tag">最新上架</span></h3><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/shotcount" target="_blank" rel="noopener">SHOTCOUNT</a> <span class="badge hot">AI</span></div><div class="desc">AI that counts every basketball shot, live, from your phone Discussion | Link</div></div></div><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/excalideo" target="_blank" rel="noopener">Excalideo</a> <span class="badge hot">AI</span></div><div class="desc">The video editor for humans and AI agents Discussion | Link</div></div></div><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/rootkey-mcp" target="_blank" rel="noopener">ROOTKey MCP</a> <span class="badge hot">AI</span></div><div class="desc">Connect any AI assistant to ROOTKey, with your permissions Discussion | Link</div></div></div><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/toat" target="_blank" rel="noopener">Toat</a> <span class="badge hot">AI</span></div><div class="desc">AI assistant with its own phone, so you can put yours down Discussion | Link</div></div></div><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/cybedefend" target="_blank" rel="noopener">CybeDefend 开源</a><div class="orig">CybeDefend Open Source</div> <span class="badge hot">AI</span></div><div class="desc">The open source Snyk alternative your coding agent runs Discussion | Link</div></div></div><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/personae-4" target="_blank" rel="noopener">Personae</a> <span class="badge hot">AI</span></div><div class="desc">Run multiple Claude accounts at once Discussion | Link</div></div></div><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/wisprflow" target="_blank" rel="noopener">Wispr Flow Canto-2</a> <span class="badge hot">AI</span></div><div class="desc">Wispr Flow&#x27;s new speech model, 10x bigger than Canto-1 Discussion | Link</div></div></div><div class="item"><div><div class="n"><a href="https://www.producthunt.com/products/allen-institute-of-artificial-intelligence" target="_blank" rel="noopener">Molmo 3</a> <span class="badge hot">AI</span></div><div class="desc">Open 4B/8B vision-language models with 3D grounding Discussion | Link</div></div></div></div></div></section>
+
+<section id="s-tool"><h2>🧰 工具与方案 <span class="tag">新上架模型 · 价格 · 上下文</span></h2>
+<div class="card"><h3><span>近 30 天新上架模型（OpenRouter 价目）</span><span class="tag">选型参考</span></h3><table><thead><tr><th>新上架模型</th><th>上下文</th><th>输入$/M</th><th>输出$/M</th><th>上架</th></tr></thead><tbody><tr><td>Tinsel Alpha</td><td class="num">1049K</td><td class="num">免费</td><td class="num">免费</td><td class="num" style="color:#8b98b0">12-04</td></tr><tr><td>Qwen: Qwen4 35B A3B</td><td class="num">1049K</td><td class="num">0.06</td><td class="num">0.36</td><td class="num" style="color:#8b98b0">12-04</td></tr><tr><td>MiniMax: MiniMax M4</td><td class="num">1000K</td><td class="num">0.8</td><td class="num">3.1</td><td class="num" style="color:#8b98b0">12-03</td></tr><tr><td>Recursive: Flint Latest (free)</td><td class="num">262K</td><td class="num">免费</td><td class="num">免费</td><td class="num" style="color:#8b98b0">12-03</td></tr><tr><td>Recursive: Flint 1.1 (free)</td><td class="num">262K</td><td class="num">免费</td><td class="num">免费</td><td class="num" style="color:#8b98b0">12-03</td></tr><tr><td>Z.ai: GLM 5.4</td><td class="num">1049K</td><td class="num">1.4</td><td class="num">4.4</td><td class="num" style="color:#8b98b0">12-02</td></tr><tr><td>Amazon Ergo</td><td class="num">1049K</td><td class="num">1</td><td class="num">3</td><td class="num" style="color:#8b98b0">12-02</td></tr><tr><td>ScaleDown: Toolcall (free)</td><td class="num">1000K</td><td class="num">免费</td><td class="num">免费</td><td class="num" style="color:#8b98b0">12-01</td></tr><tr><td>Google: Gemini Hydrogen Latest</td><td class="num">1049K</td><td class="num">1.5</td><td class="num">7.5</td><td class="num" style="color:#8b98b0">12-01</td></tr><tr><td>Google: Gemini Carbon Latest</td><td class="num">1049K</td><td class="num">4</td><td class="num">20</td><td class="num" style="color:#8b98b0">12-01</td></tr></tbody></table></div>
+<div style="margin-top:14px"><div class="card"><h3><span>常看榜单入口</span><span class="tag">点开直达</span></h3><div class="hub"><a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis 榜单</a><a href="https://arena.ai/leaderboard" target="_blank" rel="noopener">LMArena 盲测排名</a><a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">OpenRouter 用量与价格</a><a href="https://huggingface.co/models?sort=trending" target="_blank" rel="noopener">Hugging Face 趋势</a><a href="https://github.com/trending?since=daily" target="_blank" rel="noopener">GitHub Trending</a><a href="https://news.ycombinator.com/" target="_blank" rel="noopener">Hacker News</a><a href="https://aider.chat/docs/leaderboards/" target="_blank" rel="noopener">Aider 编程榜</a><a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench</a></div></div></div>
+</section>
+
+<section id="s-zh"><h2>🇨🇳 中文前沿 <span class="tag">量子位 · IT之家 · 中文快讯</span></h2>
+<div class="card"><h3><span>中文 AI 动态</span></h3><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/485.htm" target="_blank" rel="noopener">比尔盖茨炮轰马斯克：警告 AI 巨头掌握“前所未有权力”并呼吁政府加强监管，马斯克回应称盖茨怎么看都不是个好人</a></div><div class="m">IT之家 · 6 分钟前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/475.htm" target="_blank" rel="noopener">中国电信高管回应大模型生成“鹈鹕骑车”视频翻车：生成 3D 动画的稳定性确实存在一定问题，非常重视用户意见</a></div><div class="m">IT之家 · 20 分钟前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/468.htm" target="_blank" rel="noopener">日本开发者向数据黑市投放 6 亿条 AI 假信息，故意建漏洞网站诱捕黑客</a></div><div class="m">IT之家 · 22 分钟前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/459.htm" target="_blank" rel="noopener">荣耀 X10 Note 更多规格曝光：7.5 英寸 LCD 屏、骁龙入门级 5G 芯片，本月发布</a></div><div class="m">IT之家 · 32 分钟前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/457.htm" target="_blank" rel="noopener">盖茨：AI 抢饭碗不是危言耸听，部分岗位恐将永久消失</a></div><div class="m">IT之家 · 37 分钟前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/451.htm" target="_blank" rel="noopener">MiniMax M4 获 Artificial Analysis 47 分，下一代 M4.1 模型已在开发中并承诺继续缩小与 Opus 5.5 的差距</a></div><div class="m">IT之家 · 1 小时前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/449.htm" target="_blank" rel="noopener">英国国王查尔斯三世会见谷歌、英伟达、OpenAI 等科技企业，推动建立 AI 监管框架</a></div><div class="m">IT之家 · 1 小时前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/448.htm" target="_blank" rel="noopener">Anthropic 称今年多数 Claude 模型训练算力低于 10²⁶ FLOPs，近期 AI 能力提升相比算力更依赖于算法改进</a></div><div class="m">IT之家 · 1 小时前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/445.htm" target="_blank" rel="noopener">微软 Edge 浏览器计划下月上线“AI 维修师”</a></div><div class="m">IT之家 · 1 小时前</div></div></div><div class="item"><div><div class="n" style="font-size:13.5px"><a href="https://www.ithome.com/1/037/444.htm" target="_blank" rel="noopener">浙江省司法厅联合千问办公发布“法问”智能体，支持多种法律服务</a></div><div class="m">IT之家 · 1 小时前</div></div></div></div></section>
+
+<section id="s-paper"><h2>📄 论文速览 <span class="tag">arXiv cs.AI / cs.CL</span></h2>
+<div class="card"><h3><span>今日值得扫一眼的论文</span></h3><p style="color:#8b98b0">暂无</p></div></section>
+
+<footer>
+  <div>数据源健康度<div class="srcstat"><span class="ok" title="">GitHub Trending 5</span><span class="ok" title="">Product Hunt 8</span><span class="ok" title="">OpenRouter 10</span><span class="ok" title="">HN hn_front 30</span><span class="ok" title="">HN hn_query 3</span><span class="bad" title="URLError: &lt;urlopen error [Errno 60] Operation timed out&gt;">Artificial Analysis 0</span><span class="bad" title="URLError: &lt;urlopen error [Errno 60] Operation timed out&gt;">Hugging Face 0</span><span class="ok" title="">头条热榜 50</span><span class="ok" title="">百度热搜 51</span><span class="ok" title="">掘金热榜 50</span><span class="ok" title="">B站热门 100</span><span class="bad" title="URLError: &lt;urlopen error [Errno 60] Operation timed out&gt;">V2EX 热门 0</span><span class="bad" title="HTTPError: HTTP Error 403: Forbidden">arXiv cs.CL 0</span><span class="bad" title="ConnectionResetError: [Errno 54] Connection reset by peer">arXiv cs.AI 0</span><span class="ok" title="">The Verge AI 10</span><span class="ok" title="">TechCrunch AI 20</span><span class="ok" title="">量子位 10</span><span class="ok" title="">IT之家 60</span><span class="bad" title="ConnectionResetError: [Errno 54] Connection reset by peer">OpenAI 官方 0</span><span class="bad" title="ConnectionResetError: [Errno 54] Connection reset by peer">Product Hunt 0</span><span class="bad" title="URLError: &lt;urlopen error [Errno 54] Connection reset by peer&gt;">Simon Willison（工具/工程） 0</span><span class="bad" title="URLError: &lt;urlopen error [Errno 60] Operation timed out&gt;">Google News（中文 AI） 0</span><span class="bad" title="URLError: &lt;urlopen error [Errno 60] Operation timed out&gt;">Hugging Face 博客 0</span><span class="bad" title="URLError: &lt;urlopen error [Errno 60] Operation timed out&gt;">Google News（大厂英文） 0</span><span class="ok" title="">Google AI Blog 20</span><span class="bad" title="URLError: &lt;urlopen error [Errno 60] Operation timed out&gt;">Google DeepMind 0</span><span class="bad" title="URLError: &lt;urlopen error _ssl.c:1112: The handshake operation timed out&gt;">Lobsters AI 0</span><span class="ok" title="">r/LocalLLaMA 12</span><span class="ok" title="">r/MachineLearning 11</span><span class="ok" title="">r/singularity 12</span><span class="ok" title="">r/OpenAI 12</span><span class="ok" title="">r/artificial 12</span></div></div>
+  <div style="text-align:right;line-height:1.9">
+  云端部署 · 每小时自动构建 <a href="/ai-daily/sources/">数据源说明</a><br>
+  公网 <code id="puburl">https://ai-daily.tail630576.ts.net</code><br>
+  手动刷新 <code>bash run-now.command</code><br>
+  RSS <a href="/ai-daily/feed.xml">/feed.xml</a>（可丢进 Folo / FreshRSS）</div>
+</footer>
+</div>
+<div class="tabbar">
+  <a href="#s-news" data-t="s-news"><span class="i">🔥</span>要闻</a>
+  <a href="#s-kb" data-t="s-kb"><span class="i">📚</span>知识库</a>
+  <a href="#s-model" data-t="s-model"><span class="i">📊</span>模型</a>
+  <a href="#s-hotcn" data-t="s-hotcn"><span class="i">🇨🇳</span>热榜</a>
+  <a href="#s-tool" data-t="s-tool"><span class="i">🧰</span>工具</a>
+</div>
+<script>
+/* 已装到主屏就不再提示 */
+(function(){
+  var standalone = window.navigator.standalone === true ||
+    window.matchMedia('(display-mode: standalone)').matches;
+  var bar = document.getElementById('install');
+  if (bar && !standalone && /iPhone|iPad|iPod/i.test(navigator.userAgent)) bar.style.display = 'block';
+  if (bar) bar.addEventListener('click', function(){ bar.style.display = 'none'; });
+})();
+
+/* 离线缓存（需要 https） */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+
+(function(){
+  var el=document.getElementById('puburl');
+  if(!el) return;
+  fetch('/ai-daily/api/tunnel').then(function(r){return r.json()}).then(function(d){
+    if(d && d.url) el.textContent=d.url;
+  }).catch(function(){});
+})();
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var v=q.value.toLowerCase().trim();
+  var els=document.querySelectorAll('.item, ol.top li, tbody tr');
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    el.style.display=(!v||el.innerText.toLowerCase().indexOf(v)>=0)?'':'none';
+  }
+});
+
+/* 滚动时高亮当前板块（顶部导航 + 底部 tab） */
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section[id]'));
+  var marks={};
+  [].forEach.call(document.querySelectorAll('nav.nav a,.tabbar a'),function(a){
+    marks[a.getAttribute('href').slice(1)]=a;
+  });
+  function sync(){
+    var y=window.scrollY+120, cur=secs.length?secs[0].id:null;
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s.id; });
+    for(var k in marks) marks[k].classList.toggle('on',k===cur);
+  }
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  sync();
+})();
+</script>
+</body></html>
